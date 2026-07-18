@@ -32,5 +32,6 @@
       "run_at": "document_idle"
     }
   ],
-  "permissions": ["storage", "activeTab"]
+  "permissions": ["storage", "activeTab", "offscreen"],
+  "host_permissions": ["http://*/*", "https://*/*"]
 }

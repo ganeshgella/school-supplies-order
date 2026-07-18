@@ -9,6 +9,19 @@
 (function () {
   "use strict";
 
+  // PDFs are rendered by Chrome's built-in viewer, which replaces the page
+  // content this script would otherwise scan — nothing here can read the
+  // actual PDF text. Let the background service worker handle it instead
+  // (it fetches the PDF and parses it with pdf.js in an offscreen document).
+  if (location.pathname.toLowerCase().endsWith(".pdf")) {
+    try {
+      chrome.runtime.sendMessage({ type: "PDF_DETECTED", url: location.href });
+    } catch (e) {
+      // extension context unavailable — ignore.
+    }
+    return;
+  }
+
   const AUTO_MATCH_THRESHOLD = 3;
   const CANDIDATE_SELECTOR = "li, td, p, dt, dd";
   const STYLE_ID = "ssf-style";
@@ -99,9 +112,9 @@
     foundItems.set(text, { text, url });
   }
 
-  function reportCount() {
+  function reportItems() {
     try {
-      chrome.runtime.sendMessage({ type: "SUPPLY_COUNT", count: foundItems.size });
+      chrome.runtime.sendMessage({ type: "SUPPLY_ITEMS", items: Array.from(foundItems.values()) });
     } catch (e) {
       // extension context may be gone (page navigating away) — ignore.
     }
@@ -124,7 +137,7 @@
       injectLink(el, text, match);
     }
     hasInjected = true;
-    reportCount();
+    reportItems();
   }
 
   function scheduleRescan() {

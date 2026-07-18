@@ -66,7 +66,7 @@
       renderItemList(listEl, [], "No active tab.");
       return;
     }
-    chrome.tabs.sendMessage(tab.id, { type: "GET_ITEMS" }, (items) => {
+    chrome.runtime.sendMessage({ type: "GET_TAB_ITEMS", tabId: tab.id }, (items) => {
       if (chrome.runtime.lastError) {
         renderItemList(listEl, [], "Nothing detected here (page may not be scannable).");
         return;
@@ -80,7 +80,7 @@
     listEl.innerHTML = '<li class="empty">Rescanning…</li>';
     const tab = await getActiveTab();
     if (!tab || !tab.id) return;
-    chrome.tabs.sendMessage(tab.id, { type: "RESCAN" }, (items) => {
+    chrome.runtime.sendMessage({ type: "RESCAN_TAB", tabId: tab.id }, (items) => {
       if (chrome.runtime.lastError) {
         renderItemList(listEl, [], "Nothing detected here (page may not be scannable).");
         return;
