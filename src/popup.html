@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>School Supplies → Amazon Finder</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../icons/icon48.png" alt="" width="24" height="24" />
+      <h1>School Supplies → Amazon</h1>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <h2>Detected on this page</h2>
+        <button id="rescan" type="button">Rescan</button>
+      </div>
+      <ul id="pageItems" class="item-list">
+        <li class="empty">Scanning…</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Paste a list instead</h2>
+      <p class="hint">For PDF flyers or lists that don't render as normal page text, paste the item lines here.</p>
+      <textarea id="pasteArea" rows="5" placeholder="24 #2 pencils&#10;1 box crayons&#10;2 glue sticks"></textarea>
+      <button id="parseBtn" type="button">Find on Amazon</button>
+      <ul id="pastedItems" class="item-list"></ul>
+    </section>
+
+    <section>
+      <h2>Settings</h2>
+      <label for="affiliateTag">Amazon Associates tag (optional)</label>
+      <div class="row">
+        <input id="affiliateTag" type="text" placeholder="yourtag-20" />
+        <button id="saveTag" type="button">Save</button>
+      </div>
+      <p id="saveStatus" class="hint" aria-live="polite"></p>
+    </section>
+
+    <script src="parser.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
