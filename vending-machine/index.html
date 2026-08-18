@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vending Machine</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="machine">
+    <div class="machine-header">
+      <h1>SNACK &amp; SIP</h1>
+      <div class="display" id="display">INSERT COINS</div>
+    </div>
+
+    <div class="machine-body">
+      <div class="products" id="products"></div>
+
+      <div class="side-panel">
+        <div class="panel-section">
+          <h2>Balance</h2>
+          <div class="balance" id="balance">$0.00</div>
+        </div>
+
+        <div class="panel-section">
+          <h2>Insert Coins</h2>
+          <div class="coin-buttons">
+            <button class="coin-btn" data-value="0.25">25¢</button>
+            <button class="coin-btn" data-value="1">$1</button>
+            <button class="coin-btn" data-value="5">$5</button>
+            <button class="coin-btn" data-value="10">$10</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>Select Slot</h2>
+          <div class="keypad" id="keypad"></div>
+          <div class="keypad-entry" id="keypadEntry">&nbsp;</div>
+          <button class="select-btn" id="selectBtn">SELECT</button>
+        </div>
+
+        <button class="return-btn" id="returnBtn">RETURN COINS</button>
+      </div>
+    </div>
+
+    <div class="dispense-tray">
+      <div class="tray-label">Pickup</div>
+      <div class="tray" id="tray"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
